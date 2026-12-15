@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dimensionamento parcial</title><style>body{font:1rem/1.6 system-ui;margin:4vw;color:#143e30}pre{overflow:auto;background:#f1f7ef;padding:1rem}a{color:inherit}</style><a href="../../index.html#energia">← Horta experimental</a><h1>Dimensionamento de Sistema Solar para Horta Hidropônica</h1><p>Atividade de Extensão 4 · 2026/2 · Estudo preliminar da equipe</p><pre>
+1. Objetivo
+Dimensionar um sistema fotovoltaico autônomo para alimentar a bomba de recirculação de uma horta hidropônica (NFT),
+aproveitando os equipamentos já levantados em campo. Resultado parcial: 1 módulo de 545 W e 3 baterias de 12 V em série
+(36 V) atendem o cenário estimado, restando validar premissas e a compatibilidade com o driver.
+
+2. Componentes levantados (dados de placa)
+ Item             Modelo                                    Dados principais
+ Módulo FV        BelEnergy MFVOS-MO-144-545W               Pmax 545 W; Vmp 41,93 V; Imp 13,00 A; Voc 49,90 V; Isc 13,81 A; eficiência
+                  (monocristalino, 144 células)             21,30 % (classe A, Inmetro); 2,55 m²; 28,4 kg; produção média 59,4
+                                                            kWh/mês
+ Driver           Anauger Driver 100 Solar                  Entrada 36 Vcc; IP53 Classe I; uso exclusivo com bombas Anauger solar
+                                                            P100/R100; alarme sonoro indica polaridade invertida
+ Bateria          Freedom DF 700 (estacionária, livre       12 V; 50 Ah (C-100), 45 Ah (C-20), 41 Ah (C-10); flutuação 13,5 V e
+                  de manutenção)                            equalização 15,5 V a 25 °C; data gravada aparente 16/01/19
+
+3. Dimensionamento parcial
+Premissas (a confirmar): bomba de 100 W (classe do driver); operação 24 h/dia em ciclo de 15 min liga / 15 min desliga (50
+% = 12 h equivalentes); irradiação de 5,0 h de sol pleno/dia; rendimento do sistema PR = 0,75; profundidade de descarga da
+bateria DoD = 50 %; rendimento da bateria η = 0,90.
+ Etapa                             Cálculo                                      Resultado
+ Consumo diário                    100 W × 12 h                                 1.200 Wh/dia
+ Consumo noturno                   100 W × 6 h                                  600 Wh
+ Potência FV necessária            1.200 ÷ (5,0 × 0,75)                         320 Wp → 1 módulo de 545 W (margem de 70 %)
+ Conferência pela etiqueta         59,4 kWh/mês ÷ 30                            1,98 kWh/dia, maior que 1,2 kWh/dia
+ Inmetro
+ Capacidade do banco a 36 V        600 ÷ (36 × 0,5 × 0,9)                       37 Ah → 3 × DF700 em série
+ Energia útil do banco             36 × 41 Ah (C-10) × 0,5 × 0,9                664 Wh, maior que 600 Wh
+ Corrente de carga                 41 Ah ÷ 5 (C/5)                              cerca de 8 A; o módulo entrega até 13 A, então um
+ recomendada                                                                    controlador deve limitar
+ Tensões do banco                  3 × 13,5 V; 3 × 15,5 V                       flutuação 40,5 V; equalização 46,5 V
+Três baterias de 12 V em série formam 36 V, a mesma tensão de entrada do Driver 100.
+4. Resultados parciais e próximos passos
+Com as premissas adotadas, o módulo gera cerca de 65 % mais energia que a demanda diária e o banco de 3 baterias cobre a
+autonomia noturna com folga pequena (11 %). Pendências:
+ • Confirmar potência real da bomba e o ciclo de irrigação da horta.
+ • Validar a irradiação local (HSP) no CRESESB.
+ • Medir a capacidade real das baterias: a data gravada indica fabricação por volta de 2019.
+ • Conferir no manual do driver a tensão máxima de entrada, pois o Voc do módulo (49,9 V) supera os 36 Vcc nominais, e se
+    ele aceita alimentação por banco de baterias.
+ • Definir o controlador de carga (MPPT) e dimensionar cabos e proteções (fusível do módulo: 25 A).
+</pre></html>
